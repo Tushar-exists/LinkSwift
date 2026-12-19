@@ -1,94 +1,51 @@
-# 🚀 LinkSwift — The Only URL Shortener You'll Ever Need!
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
+    <img src="assets/readme/hero-light.svg" alt="LinkSwift: short links, QR codes and click analytics" width="100%">
+  </picture>
+</p>
 
-[🌐 Live Demo](https://link-swift.vercel.app/) • [👨‍💻 Portfolio](https://tushar-kb-portfolio.vercel.app/)
+<p align="center">
+  <img src="https://img.shields.io/badge/React-16181d?style=flat-square" alt="React">
+  <img src="https://img.shields.io/badge/Vite-16181d?style=flat-square" alt="Vite">
+  <img src="https://img.shields.io/badge/Supabase-16181d?style=flat-square" alt="Supabase">
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-16181d?style=flat-square" alt="Tailwind CSS">
+</p>
 
----
+<p align="center">Paste a long link, get a short one with its own QR code, then see who clicks it.</p>
 
-![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/-Vite-646CFF?logo=vite&logoColor=yellow)
-![TailwindCSS](https://img.shields.io/badge/-TailwindCSS-38bdf8?logo=tailwindcss&logoColor=white)
-![shadcn/ui](https://img.shields.io/badge/-shadcn%2Fui-18181b?logo=tailwindcss&logoColor=white)
-![Supabase](https://img.shields.io/badge/-Supabase-3ECF8E?logo=supabase&logoColor=white)
+| | |
+|---|---|
+| **Short links** | Random or your own custom ending |
+| **QR codes** | Made and stored with every link |
+| **Analytics** | Clicks by city and by device |
+| **Dashboard** | All your links behind a login |
 
----
+## What happens on a click
 
-## ✨ Overview
+```mermaid
+flowchart LR
+  A[Short link] --> B[Look up in Supabase]
+  B --> C[Record city and device]
+  C --> D[Send to the long URL]
+```
 
-**LinkSwift** is a fast, full-featured URL shortener with built-in analytics and a beautifully minimal UI inspired by my personal portfolio.  
-Whether you're trimming links, tracking clicks, or managing them from a personal dashboard — **LinkSwift** makes it blazing fast and visually stunning.
+<details>
+<summary><b>Run it locally</b></summary>
 
----
+<br>
 
-## 🔥 Features
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` in `.env` to your own Supabase project.
 
-- ✂️ **URL Shortening** — Turn messy links into clean, short ones instantly
-- ✍️ **(Planned)** Custom Short URLs — Create branded, memorable aliases
-- 👤 **Secure Auth** — Log in, view, and manage your links
-- 📊 **Link Analytics** — Track clicks, geo data, and device types
-- 🧭 **Dashboard** — Personalized space to view and control links
-- 🌒 **Beautiful UI** — Inspired by my [portfolio](https://tushar-kb-portfolio.vercel.app/)
-- 📱 **Fully Responsive** — Works perfectly on mobile, tablet, and desktop
+```bash
+git clone https://github.com/Tushar-exists/LinkSwift.git
+cd LinkSwift
+npm install
+npm run dev
+```
 
----
-
-## 🧑‍💻 Tech Stack
-
-- **Frontend**: React.js + Vite
-- **Styling**: TailwindCSS (dark mode, custom theme, animations)
-- **Routing**: React Router DOM
-- **Components**: [shadcn/ui](https://ui.shadcn.com) — Cards, Buttons, Inputs, Accordions, etc.
-- **Fonts**: Geist & Geist Mono (via Fontshare)
-- **Backend**: Supabase (auth, DB, API)
-- **Helpers**: `apiAuth.js`, `apiUrls.js`, `apiClicks.js`
-
----
-
-## 💡 Usage
-
-1.  Paste a long URL into the input field
-2.  Click `Shorten!` to convert to a slim, shareable link
-3.  If logged in, view and manage links from your dashboard
-4.  Track analytics like click count, location, and device type
+</details>
 
 ---
 
-## 🤝 Contributing
-
-Contributions are welcome! If you have suggestions for improvements or find any bugs, please open an issue or submit a pull request.
-
-1.  **Fork** the repository.
-2.  **Create a new branch** for your feature or bug fix: `git checkout -b feature/your-feature-name` or `fix/bug-description`.
-3.  **Make your changes** and commit them with clear, concise messages.
-4.  **Push your branch** to your forked repository.
-5.  **Open a Pull Request** to the `main` branch of the original repository, describing your changes in detail.
-
----
-
-## 🛣️ Roadmap
-
-* **Custom Short URLs:** Allow users to define their own aliases for shortened links.
-* **Advanced Analytics:** Implement more in-depth analytics, such as referrer tracking and time-based trends.
-* **Link Expiration:** Option to set expiration dates for shortened URLs.
-* **Bulk Shortening:** Ability to shorten multiple URLs at once.
-* **API Access:** Provide a public API for programmatic URL shortening.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](https://github.com/Tushar-exists/URL-Shortener/blob/main/LICENSE) file for details.
-
----
-
-## 📞 Contact
-
-Tushar Kumar Bhushan
-
-* **GitHub:** [Tushar-exists](https://github.com/Tushar-exists)
-* **LinkedIn:** [Tushar Kumar Bhushan](https://www.linkedin.com/in/tushar-kumar-bhushan-bb5381244/)
-* **Portfolio:** [https://tushar-kb-portfolio.vercel.app/](https://tushar-kb-portfolio.vercel.app/)
-* **Email:** [tushar.kr.bh.com](mailto:tushar.kr.bh.com) <!-- Replace with your actual email address -->
-
-
-
-
+<p align="center"><sub>Built by <a href="https://github.com/Tushar-exists">Tushar Kumar Bhushan</a> · MIT licence</sub></p>

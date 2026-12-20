@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import {countBy} from "@/lib/links";
 
 export default function Breakdown({title, rows, field, limit = 6}) {

@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types, react-refresh/only-export-components */
+ 
 import {createContext, useContext, useEffect, useState} from "react";
 import {getCurrentUser} from "./db/apiAuth";
 import supabase from "./db/supabase";

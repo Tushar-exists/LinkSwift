@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import {Navigate} from "react-router-dom";
 import {UrlState} from "@/context";
 import {BarLoader} from "react-spinners";

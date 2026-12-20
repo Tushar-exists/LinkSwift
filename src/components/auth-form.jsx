@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import {useState} from "react";
 import {BeatLoader} from "react-spinners";
 import * as Yup from "yup";

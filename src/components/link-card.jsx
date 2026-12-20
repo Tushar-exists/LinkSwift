@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import {useRef} from "react";
 import {Link} from "react-router-dom";
 import {LinkActions, LinkQr} from "@/components/link-actions";

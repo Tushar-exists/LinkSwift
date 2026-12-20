@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import {useRef, useState} from "react";
 import {Check, Copy, Download, Trash} from "lucide-react";
 import {QRCode} from "react-qrcode-logo";

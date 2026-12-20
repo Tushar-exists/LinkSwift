@@ -14,12 +14,15 @@
 
 <p align="center">Paste a long link, get a short one with its own QR code, then see who clicks it.</p>
 
+<p align="center"><a href="https://link-swift.vercel.app"><b>Open LinkSwift</b></a> &nbsp;·&nbsp; <a href="https://link-swift.vercel.app/demo"><b>Follow a short link</b></a></p>
+
 | | |
 |---|---|
 | **Short links** | Random or your own custom ending |
-| **QR codes** | Made and stored with every link |
+| **QR codes** | One per link. A scan counts as a click |
 | **Analytics** | Clicks by city and by device |
 | **Dashboard** | All your links behind a login |
+| **Private** | Postgres row-level security: visitors can follow a link, and nothing else |
 
 ## What happens on a click
 
@@ -35,13 +38,14 @@ flowchart LR
 
 <br>
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` in `.env` to your own Supabase project.
+Make a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor. Copy `.env.example` to `.env` and fill in the project's address and publishable key.
 
 ```bash
 git clone https://github.com/Tushar-exists/LinkSwift.git
 cd LinkSwift
 npm install
 npm run dev
+npm test
 ```
 
 </details>

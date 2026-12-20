@@ -1,32 +1,24 @@
+import {Navigate, useSearchParams} from "react-router-dom";
 import Login from "@/components/login";
 import Signup from "@/components/signup";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import {UrlState} from "@/context";
-import {useEffect} from "react";
-import {useNavigate, useSearchParams} from "react-router-dom";
 
 function Auth() {
-  let [searchParams] = useSearchParams();
-  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const {isAuthenticated, loading} = UrlState();
-  const longLink = searchParams.get("createNew");
+  const creating = searchParams.get("createNew");
 
-  useEffect(() => {
-    if (isAuthenticated && !loading)
-      navigate(`/dashboard?${longLink ? `createNew=${longLink}` : ""}`);
-  }, [isAuthenticated, loading, navigate]);
+  if (isAuthenticated && !loading)
+    return <Navigate to={{pathname: "/dashboard", search: searchParams.toString()}} replace />;
 
   return (
-    <div className="mt-36 flex flex-col items-center gap-10">
-      <h1 className="text-5xl font-extrabold">
-        {searchParams.get("createNew")
-          ? "Hold up! Let's login first.."
-          : "Login / Signup"}
-      </h1>
-      <Tabs defaultValue="login" className="w-[400px]">
+    <div className="mx-auto mt-16 w-full max-w-sm flex flex-col gap-6">
+      <h1 className="text-3xl font-bold">{creating ? "One step before your link" : "Welcome to LinkSwift"}</h1>
+      <Tabs defaultValue={creating ? "signup" : "login"}>
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="login">Login</TabsTrigger>
-          <TabsTrigger value="signup">Signup</TabsTrigger>
+          <TabsTrigger value="login">Log in</TabsTrigger>
+          <TabsTrigger value="signup">Sign up</TabsTrigger>
         </TabsList>
         <TabsContent value="login">
           <Login />

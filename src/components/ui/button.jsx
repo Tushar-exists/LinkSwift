@@ -4,13 +4,12 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  // Custom glossy effect for default button variant
-  "inline-flex items-center justify-center whitespace-nowrap rounded-xl px-8 h-12 text-lg font-semibold font-sans ring-offset-background transition-all shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none relative overflow-hidden",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-xl px-8 h-12 text-base font-medium font-sans ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none relative overflow-hidden",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 before:absolute before:inset-0 before:rounded-xl before:pointer-events-none before:opacity-60 before:bg-[linear-gradient(120deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0)_60%)] before:transition-opacity before:duration-300 hover:before:opacity-90",
+          "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive:
           "bg-destructive text-destructive-foreground rounded-xl hover:bg-destructive/90",
         outline:

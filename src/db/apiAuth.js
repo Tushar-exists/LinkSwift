@@ -1,52 +1,24 @@
-import supabase, {supabaseUrl} from "./supabase";
+import supabase from "./supabase";
 
-export async function login({email, password}) {
-  const {data, error} = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
-
+const unwrap = ({data, error}) => {
   if (error) throw new Error(error.message);
-
   return data;
-}
+};
 
-export async function signup({name, email, password, profile_pic}) {
-  const fileName = `dp-${name.split(" ").join("-")}-${Math.random()}`;
+export const login = async ({email, password}) =>
+  unwrap(await supabase.auth.signInWithPassword({email, password}));
 
-  const {error: storageError} = await supabase.storage
-    .from("profile_pic")
-    .upload(fileName, profile_pic);
+export const signup = async ({name, email, password}) =>
+  unwrap(
+    await supabase.auth.signUp({
+      email,
+      password,
+      options: {data: {name}, emailRedirectTo: `${window.location.origin}/dashboard`},
+    })
+  );
 
-  if (storageError) throw new Error(storageError.message);
-
-  const {data, error} = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        name,
-        profile_pic: `${supabaseUrl}/storage/v1/object/public/profile_pic/${fileName}`,
-      },
-    },
-  });
-
-  if (error) throw new Error(error.message);
-
-  return data;
-}
-
-export async function getCurrentUser() {
-  const {data: session, error} = await supabase.auth.getSession();
-  if (!session.session) return null;
-
-  // const {data, error} = await supabase.auth.getUser();
-
-  if (error) throw new Error(error.message);
-  return session.session?.user;
-}
+export const getCurrentUser = async () => unwrap(await supabase.auth.getSession()).session?.user ?? null;
 
 export async function logout() {
-  const {error} = await supabase.auth.signOut();
-  if (error) throw new Error(error.message);
+  unwrap(await supabase.auth.signOut());
 }

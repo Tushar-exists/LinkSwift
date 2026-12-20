@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { logout } from "@/db/apiAuth";
 import useFetch from "@/hooks/use-fetch";
-import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
+import { Avatar, AvatarFallback } from "@radix-ui/react-avatar";
 import { LinkIcon, LogOut } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { BarLoader } from "react-spinners";
@@ -18,19 +18,19 @@ import { UrlState } from "@/context";
 const Header = () => {
   const { loading, fn: fnLogout } = useFetch(logout);
   const navigate = useNavigate();
-  const { user, fetchUser } = UrlState();
+  const { user } = UrlState();
 
   return (
     <>
-      <nav className="py-4 flex items-center justify-between max-w-6xl mx-auto w-full px-4">
+      <nav className="pb-8 flex items-center justify-between">
         {/* Logo/Brand */}
         <Link to="/" className="flex items-center gap-2">
-          {/* Add small drop shadow and max-h for crisp look */}
           <img
             src="/logo.png"
-            className="h-10 sm:h-14 max-h-14 w-auto rounded-lg shadow-lg"
-            alt="Trimrr Logo"
+            className="h-9 w-auto"
+            alt=""
           />
+          <span className="text-lg font-semibold">LinkSwift</span>
         </Link>
 
         {/* Auth/User Profile/Button */}
@@ -39,24 +39,21 @@ const Header = () => {
             <Button
               variant="default"
               size="sm"
-              className="rounded-lg px-6 font-semibold"
+              className="rounded-lg"
               onClick={() => navigate("/auth")}
             >
-              Login
+              Log in
             </Button>
           ) : (
             <DropdownMenu>
               <DropdownMenuTrigger
-                className="w-10 h-10 rounded-full overflow-hidden border border-border shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition"
+                aria-label="Account menu"
+                className="cursor-pointer w-10 h-10 rounded-full overflow-hidden border border-border shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition"
                 asChild
               >
                 <span>
                   <Avatar>
-                    <AvatarImage
-                      src={user?.user_metadata?.profile_pic}
-                      alt={user?.user_metadata?.name || "User Avatar"}
-                    />
-                    <AvatarFallback>
+                    <AvatarFallback className="flex h-full w-full items-center justify-center bg-muted text-sm font-semibold">
                       {user?.user_metadata?.name
                         ? user.user_metadata.name
                             .split(" ")
@@ -82,8 +79,7 @@ const Header = () => {
                 <DropdownMenuItem
                   onClick={() => {
                     fnLogout().then(() => {
-                      fetchUser();
-                      navigate("/auth");
+                      navigate("/");
                     });
                   }}
                   className="text-red-500 font-medium focus:bg-red-100/40"

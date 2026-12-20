@@ -1,42 +1,43 @@
-import {storeClicks} from "@/db/apiClicks";
-import {getLongUrl} from "@/db/apiUrls";
-import useFetch from "@/hooks/use-fetch";
-import {useEffect} from "react";
-import {useParams} from "react-router-dom";
+import {useEffect, useRef} from "react";
+import {Link, useParams} from "react-router-dom";
 import {BarLoader} from "react-spinners";
+import {visitLink} from "@/db/apiClicks";
+import useFetch from "@/hooks/use-fetch";
 
 const RedirectLink = () => {
   const {id} = useParams();
-
-  const {loading, data, fn} = useFetch(getLongUrl, id);
-
-  const {loading: loadingStats, fn: fnStats} = useFetch(storeClicks, {
-    id: data?.id,
-    originalUrl: data?.original_url,
-  });
+  const counted = useRef(null);
+  const {loading, data: destination, error, fn: visit} = useFetch(visitLink, {initialLoading: true});
 
   useEffect(() => {
-    fn();
-  }, []);
+    if (counted.current === id) return; // React runs effects twice in development
+    counted.current = id;
+    visit(id);
+  }, [id, visit]);
 
   useEffect(() => {
-    if (!loading && data) {
-      fnStats();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading]);
+    if (destination) window.location.replace(destination);
+  }, [destination]);
 
-  if (loading || loadingStats) {
+  if (loading || destination)
     return (
-      <>
-        <BarLoader width={"100%"} color="#36d7b7" />
-        <br />
-        Redirecting...
-      </>
+      <div className="flex flex-col gap-4">
+        <BarLoader width="100%" color="#36d7b7" />
+        <p>Taking you there…</p>
+      </div>
     );
-  }
 
-  return null;
+  return (
+    <div className="flex flex-col items-center gap-4 py-24 text-center">
+      <h1 className="text-4xl font-bold">{error ? "Something went wrong" : "No link here"}</h1>
+      <p className="text-muted-foreground">
+        {error ? `${error.message}. Please try again.` : "It may have been deleted, or the address has a typo."}
+      </p>
+      <Link to="/" className="text-blue-400 hover:underline">
+        Go to LinkSwift
+      </Link>
+    </div>
+  );
 };
 
 export default RedirectLink;

@@ -1,142 +1,86 @@
+import {useState} from "react";
+import {useNavigate, useSearchParams} from "react-router-dom";
+import {BeatLoader} from "react-spinners";
 import {Button} from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {Input} from "@/components/ui/input";
-import {Card} from "./ui/card";
-import {useNavigate, useSearchParams} from "react-router-dom";
-import {useEffect, useRef, useState} from "react";
-import Error from "./error";
-import * as yup from "yup";
+import Error from "@/components/error";
 import useFetch from "@/hooks/use-fetch";
 import {createUrl} from "@/db/apiUrls";
-import {BeatLoader} from "react-spinners";
-import {UrlState} from "@/context";
-import {QRCode} from "react-qrcode-logo";
+import {customSlugError, normaliseUrl} from "@/lib/links";
 
 export function CreateLink() {
-  const {user} = UrlState();
-
   const navigate = useNavigate();
-  const ref = useRef();
-
-  let [searchParams, setSearchParams] = useSearchParams();
-  const longLink = searchParams.get("createNew");
-
+  const [searchParams, setSearchParams] = useSearchParams();
+  const longLink = searchParams.get("createNew") ?? "";
   const [errors, setErrors] = useState({});
-  const [formValues, setFormValues] = useState({
-    title: "",
-    longUrl: longLink ? longLink : "",
-    customUrl: "",
-  });
+  const [form, setForm] = useState({title: "", longUrl: longLink, customUrl: ""});
+  const {loading, error, fn: create} = useFetch(createUrl);
 
-  const schema = yup.object().shape({
-    title: yup.string().required("Title is required"),
-    longUrl: yup
-      .string()
-      .url("Must be a valid URL")
-      .required("Long URL is required"),
-    customUrl: yup.string(),
-  });
-
-  const handleChange = (e) => {
-    setFormValues({
-      ...formValues,
-      [e.target.id]: e.target.value,
-    });
+  const change = (e) => {
+    setForm({...form, [e.target.id]: e.target.value});
+    setErrors({...errors, [e.target.id]: null});
   };
 
-  const {
-    loading,
-    error,
-    data,
-    fn: fnCreateUrl,
-  } = useFetch(createUrl, {...formValues, user_id: user.id});
-
-  useEffect(() => {
-    if (error === null && data) {
-      navigate(`/link/${data[0].id}`);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [error, data]);
-
-  const createNewLink = async () => {
-    setErrors([]);
-    try {
-      await schema.validate(formValues, {abortEarly: false});
-
-      const canvas = ref.current.canvasRef.current;
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve));
-
-      await fnCreateUrl(blob);
-    } catch (e) {
-      const newErrors = {};
-
-      e?.inner?.forEach((err) => {
-        newErrors[err.path] = err.message;
-      });
-
-      setErrors(newErrors);
-    }
+  const submit = async (e) => {
+    e.preventDefault();
+    const longUrl = normaliseUrl(form.longUrl);
+    const customUrl = form.customUrl.trim();
+    const found = {
+      title: form.title.trim() ? null : "Give the link a name",
+      longUrl: longUrl ? null : "That doesn't look like a web address",
+      customUrl: customSlugError(customUrl),
+    };
+    setErrors(found);
+    if (Object.values(found).some(Boolean)) return;
+    const link = await create({title: form.title.trim(), longUrl, customUrl});
+    if (link) navigate(`/link/${link.id}`);
   };
 
   return (
-    <Dialog
-      defaultOpen={longLink}
-      onOpenChange={(res) => {
-        if (!res) setSearchParams({});
-      }}
-    >
+    <Dialog defaultOpen={Boolean(longLink)} onOpenChange={(open) => !open && longLink && setSearchParams({})}>
       <DialogTrigger asChild>
-        <Button variant="destructive">Create New Link</Button>
+        <Button size="sm">New link</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle className="font-bold text-2xl">Create New</DialogTitle>
-        </DialogHeader>
-        {formValues?.longUrl && (
-          <QRCode ref={ref} size={250} value={formValues?.longUrl} />
-        )}
-
-        <Input
-          id="title"
-          placeholder="Short Link's Title"
-          value={formValues.title}
-          onChange={handleChange}
-        />
-        {errors.title && <Error message={errors.title} />}
-        <Input
-          id="longUrl"
-          placeholder="Enter your Loooong URL"
-          value={formValues.longUrl}
-          onChange={handleChange}
-        />
-        {errors.longUrl && <Error message={errors.longUrl} />}
-        <div className="flex items-center gap-2">
-          <Card className="p-2">trimrr.in</Card> /
-          <Input
-            id="customUrl"
-            placeholder="Custom Link (optional)"
-            value={formValues.customUrl}
-            onChange={handleChange}
-          />
-        </div>
-        {error && <Error message={errors.message} />}
-        <DialogFooter className="sm:justify-start">
-          <Button
-            type="button"
-            variant="destructive"
-            onClick={createNewLink}
-            disabled={loading}
-          >
-            {loading ? <BeatLoader size={10} color="white" /> : "Create"}
-          </Button>
-        </DialogFooter>
+        <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+          <DialogHeader>
+            <DialogTitle className="font-bold text-2xl">New link</DialogTitle>
+            <DialogDescription>The QR code is made for you.</DialogDescription>
+          </DialogHeader>
+          <label className="flex flex-col gap-1 text-sm">
+            Name
+            <Input id="title" maxLength={120} placeholder="Portfolio" value={form.title} onChange={change} />
+            {errors.title && <Error message={errors.title} />}
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            Long link
+            <Input id="longUrl" inputMode="url" placeholder="https://…" value={form.longUrl} onChange={change} />
+            {errors.longUrl && <Error message={errors.longUrl} />}
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            Custom ending (optional)
+            <span className="flex items-center gap-2">
+              <span className="text-muted-foreground shrink-0">{window.location.host}/</span>
+              <Input id="customUrl" placeholder="my-portfolio" value={form.customUrl} onChange={change} />
+            </span>
+            {errors.customUrl && <Error message={errors.customUrl} />}
+          </label>
+          {error && <Error message={error.message} />}
+          <DialogFooter className="sm:justify-start">
+            <Button type="submit" size="sm" disabled={loading}>
+              {loading ? <BeatLoader size={8} /> : "Create link"}
+            </Button>
+          </DialogFooter>
+        </form>
       </DialogContent>
     </Dialog>
   );
